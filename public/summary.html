@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summary - GhanaPay</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="https://play-lh.googleusercontent.com/muHRxocuOZjhOpw-c1RqqeRGouKiShywOVnrqtIN2Qb5piEhlDELvOFUKRwq6mxBaW91CNv_WWAtMjzTdjY3uQ">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+         :root {
+            --brand-blue: #0056b3;
+            --brand-blue-dark: #003d80;
+            --white: #FFFFFF;
+            --off-white: #F8F9FA;
+            --light-grey: #F0F2F5;
+            --gray-100: #E2E8F0;
+            --border: #E4E6EA;
+            --black: #000000;
+            --text-dark: #0F172A;
+            --text-body: #334155;
+            --text-muted: #64748B;
+            --alert-bg: #EEF4FF;
+            --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.06);
+        }
+        
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background: var(--white);
+            color: var(--text-body);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .container {
+            max-width: 540px;
+            margin: 0 auto;
+            padding: 28px 20px 40px;
+        }
+        
+        .page-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-dark);
+            text-align: center;
+            margin-bottom: 8px;
+        }
+        
+        .page-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        
+        .elite-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 32px 28px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+        }
+        
+        .summary-list {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--light-grey);
+        }
+        
+        .summary-item:nth-child(3) {
+            border-bottom: none;
+        }
+        
+        .summary-key {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+        
+        .summary-val {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+        
+        .summary-total {
+            border-top: 2px dashed var(--gray-100);
+            border-bottom: none;
+            margin-top: 10px;
+            padding-top: 22px;
+        }
+        
+        .summary-total .summary-key {
+            color: var(--black);
+            font-weight: 600;
+            font-size: 15px;
+        }
+        
+        .summary-total .summary-val {
+            color: var(--brand-blue);
+            font-size: 22px;
+        }
+        
+        .alert-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: var(--alert-bg);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-top: 22px;
+        }
+        
+        .alert-icon {
+            color: var(--brand-blue);
+            font-size: 18px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+        
+        .alert-text {
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: var(--text-body);
+        }
+        
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        
+        .btn-elite {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-primary {
+            background: var(--brand-blue);
+            color: var(--white);
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background: var(--brand-blue-dark);
+        }
+        
+        .btn-secondary {
+            background: var(--white);
+            color: var(--brand-blue);
+            border: 1.5px solid var(--brand-blue);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--alert-bg);
+        }
+        
+        .security-badge {
+            margin-top: 36px;
+            background: var(--off-white);
+            border-radius: 999px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <main>
+            <h1 class="page-title" data-t="summary">Loan Summary</h1>
+            <p class="page-subtitle" data-t="select_p">Select your desired loan amount and term.</p>
+
+            <div class="elite-card">
+                <div class="summary-list">
+                    <div class="summary-item">
+                        <span class="summary-key" data-t="receive">Amount to receive</span>
+                        <strong class="summary-val" id="sum-receive">GHS 1,000.00</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-key" data-t="period">Period</span>
+                        <strong class="summary-val" id="sum-period">3 Months</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-key" data-t="fee">Service fee</span>
+                        <strong class="summary-val" id="sum-fee">GHS 150.00</strong>
+                    </div>
+                    <div class="summary-item summary-total">
+                        <span class="summary-key" data-t="to_repay">Total to repay</span>
+                        <strong class="summary-val" id="sum-total">GHS 1,150.00</strong>
+                    </div>
+                </div>
+
+                <div class="alert-box">
+                    <i class="fa-solid fa-circle-info alert-icon"></i>
+                    <p class="alert-text" data-t="penalty_note">
+                        &#9888;&#65039; <strong>Note:</strong> Penalty applies if not repaid by due date. Always repay on time to protect your limit.
+                    </p>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn-elite btn-primary" onclick="proceedToDetails()">
+                        <span data-t="confirm_proceed">CONFIRM &amp; PROCEED</span>
+                    </button>
+                    <button type="button" class="btn-elite btn-secondary" onclick="navigateTo('index.html')">
+                        <span data-t="back_btn">BACK</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <div class="security-badge">
+            <i class="fa-solid fa-copyright"></i>
+            <span data-t="security_note">2026 GhanaPay Financial Services. All rights reserved.</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function formatGHS(value) {
+            const num = Number(value);
+            if (Number.isNaN(num)) return String(value);
+            return 'GHS ' + num.toLocaleString(undefined, {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function parseCurrencyNumber(text) {
+            const cleaned = String(text || '').replace(/[^0-9.]/g, '');
+            const parsed = parseFloat(cleaned);
+            return Number.isNaN(parsed) ? 0 : parsed;
+        }
+
+        function loadSummaryFromStorage() {
+            try {
+                const rawLoan = localStorage.getItem('ghanapayLoan');
+                const rawSummary = localStorage.getItem('ghanapaySummary');
+                const data = rawLoan ? JSON.parse(rawLoan) : (rawSummary ? JSON.parse(rawSummary) : null);
+
+                if (!data) return;
+
+                const amount = data.amount && parseCurrencyNumber(data.amount) || parseCurrencyNumber(data.receive);
+                const term = data.term && parseInt(data.term, 10) || parseInt(data.period, 10);
+                const fee = data.fee && parseCurrencyNumber(data.fee) || (amount ? amount * 0.15 : parseCurrencyNumber(data.fee));
+                const total = data.total && parseCurrencyNumber(data.total) || (amount ? amount + fee : parseCurrencyNumber(data.total));
+                if (amount) {
+                    document.getElementById('sum-receive').textContent = formatGHS(amount);
+                }
+                if (term || data.period) {
+                    const periodLabel = data.period || (term + (term === 1 ? ' Month' : ' Months'));
+                    document.getElementById('sum-period').textContent = periodLabel;
+                }
+                if (fee || fee === 0) {
+                    document.getElementById('sum-fee').textContent = formatGHS(fee);
+                }
+                if (total) {
+                    document.getElementById('sum-total').textContent = formatGHS(total);
+                }
+            } catch (e) {
+                // Ignore storage parsing issues
+            }
+        }
+
+        function proceedToDetails() {
+            const receiveText = document.getElementById('sum-receive').textContent.trim();
+            const periodText = document.getElementById('sum-period').textContent.trim();
+            const feeText = document.getElementById('sum-fee').textContent.trim();
+            const totalText = document.getElementById('sum-total').textContent.trim();
+
+            const amount = parseCurrencyNumber(receiveText);
+            const term = parseInt(periodText, 10) || 1;
+            const fee = parseCurrencyNumber(feeText);
+            const total = parseCurrencyNumber(totalText);
+
+            const payload = {
+                amount,
+                term,
+                fee,
+                total,
+                receive: receiveText,
+                period: periodText
+            };
+
+            try {
+                localStorage.setItem('ghanapaySummary', JSON.stringify(payload));
+                localStorage.setItem('ghanapayLoan', JSON.stringify({
+                    amount,
+                    term,
+                    fee,
+                    total
+                }));
+            } catch (e) {
+                // Ignore storage write issues
+            }
+
+            if (typeof navigateTo === 'function') {
+                navigateTo('details.html');
+            } else {
+                window.location.href = 'details.html';
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', loadSummaryFromStorage);
+    </script>
+</body>
+
+</html>

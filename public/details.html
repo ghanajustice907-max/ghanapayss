@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Details - GhanaPay</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="https://play-lh.googleusercontent.com/muHRxocuOZjhOpw-c1RqqeRGouKiShywOVnrqtIN2Qb5piEhlDELvOFUKRwq6mxBaW91CNv_WWAtMjzTdjY3uQ">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+         :root {
+            --brand-blue: #0056b3;
+            --brand-blue-dark: #003d80;
+            --white: #FFFFFF;
+            --off-white: #F8F9FA;
+            --input-bg: #F8FAFC;
+            --light-grey: #F0F2F5;
+            --border: #E4E6EA;
+            --text-dark: #0F172A;
+            --text-body: #334155;
+            --text-muted: #64748B;
+            --alert-bg: #EEF4FF;
+            --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.06);
+        }
+        
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background: var(--white);
+            color: var(--text-body);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .container {
+            max-width: 540px;
+            margin: 0 auto;
+            padding: 28px 20px 40px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .header-logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .header-logo-img {
+            height: 46px;
+            width: 46px;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+        
+        .header-logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.15;
+        }
+        
+        .header-logo-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: -0.4px;
+        }
+        
+        .header-logo-motto {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--brand-blue);
+        }
+        
+        .progress-container {
+            width: 100%;
+            height: 5px;
+            background: var(--light-grey);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 32px;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: var(--brand-blue);
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+        
+        .page-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-dark);
+            text-align: center;
+            margin-bottom: 8px;
+        }
+        
+        .page-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        
+        .elite-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 32px 28px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 15px 18px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-dark);
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            outline: none;
+            appearance: none;
+            font-family: inherit;
+            transition: border-color 0.2s ease;
+        }
+        
+        select.input-field {
+            cursor: pointer;
+        }
+        
+        .input-field:focus {
+            border-color: var(--brand-blue);
+        }
+        
+        .input-field[readonly] {
+            cursor: default;
+        }
+        
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 26px;
+        }
+        
+        .btn-elite {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-primary {
+            background: var(--brand-blue);
+            color: var(--white);
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background: var(--brand-blue-dark);
+        }
+        
+        .btn-secondary {
+            background: var(--white);
+            color: var(--brand-blue);
+            border: 1.5px solid var(--brand-blue);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--alert-bg);
+        }
+        
+        .security-badge {
+            margin-top: 36px;
+            background: var(--off-white);
+            border-radius: 999px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="header-logo-container">
+                <img src="https://play-lh.googleusercontent.com/muHRxocuOZjhOpw-c1RqqeRGouKiShywOVnrqtIN2Qb5piEhlDELvOFUKRwq6mxBaW91CNv_WWAtMjzTdjY3uQ" alt="GhanaPay" class="header-logo-img">
+                <div class="header-logo-text">
+                    <span class="header-logo-name">GhanaPay</span>
+                    <span class="header-logo-motto">Your Money, Your Way.</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-bar" style="width: 45%;"></div>
+        </div>
+
+        <main>
+            <h1 class="page-title" data-t="app_details">Application Details</h1>
+            <p class="page-subtitle">Almost there! Define your loan purpose.</p>
+
+            <div class="elite-card">
+                <div class="input-group">
+                    <label class="input-label" for="loan-type" data-t="loan_type">Loan Type</label>
+                    <select id="loan-type" class="input-field">
+                        <option value="Personal">Personal</option>
+                        <option value="Business">Business</option>
+                        <option value="Emergency">Emergency</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="detail-amount" data-t="amount">Loan Amount</label>
+                    <input type="text" id="detail-amount" class="input-field" value="GHS 1,000" readonly>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="detail-term" data-t="term">Term (Months)</label>
+                    <input type="text" id="detail-term" class="input-field" value="3 Months" readonly>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn-elite btn-primary" onclick="proceedToPersonal()">
+                        <span data-t="continue">CONTINUE</span>
+                    </button>
+                    <button type="button" class="btn-elite btn-secondary" onclick="goBack('summary.html')">
+                        <span data-t="back_btn">BACK</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <div class="security-badge">
+            <i class="fa-solid fa-copyright"></i>
+            <span data-t="security_note">2026 GhanaPay Financial Services. All rights reserved.</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function loadDetailsFromStorage() {
+            try {
+                const rawSummary = localStorage.getItem('ghanapaySummary');
+                const rawLoan = localStorage.getItem('ghanapayLoan');
+                const data = rawSummary ? JSON.parse(rawSummary) : (rawLoan ? JSON.parse(rawLoan) : null);
+
+                if (!data) return;
+
+                if (data.amount) {
+                    document.getElementById('detail-amount').value = 'GHS ' + Number(data.amount).toLocaleString();
+                } else if (data.receive) {
+                    document.getElementById('detail-amount').value = data.receive;
+                }
+
+                if (data.period) {
+                    document.getElementById('detail-term').value = data.period;
+                } else if (data.term) {
+                    const t = Number(data.term);
+                    document.getElementById('detail-term').value = t + (t === 1 ? ' Month' : ' Months');
+                }
+
+                if (data.loanType) {
+                    document.getElementById('loan-type').value = data.loanType;
+                }
+            } catch (e) {
+                // Ignore storage parsing issues
+            }
+        }
+
+        function proceedToPersonal() {
+            const loanType = document.getElementById('loan-type').value;
+            const amountText = document.getElementById('detail-amount').value;
+            const termText = document.getElementById('detail-term').value;
+
+            try {
+                const existing = JSON.parse(localStorage.getItem('ghanapaySummary') || '{}');
+                localStorage.setItem('ghanapaySummary', JSON.stringify({
+                    ...existing,
+                    loanType,
+                    amountText,
+                    period: termText
+                }));
+            } catch (e) {
+                // Ignore storage write issues
+            }
+
+            if (typeof navigateTo === 'function') {
+                navigateTo('personal.html');
+            } else {
+                window.location.href = 'personal.html';
+            }
+        }
+
+        function goBack(page) {
+            if (typeof navigateTo === 'function') {
+                navigateTo(page);
+            } else {
+                window.location.href = page;
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', loadDetailsFromStorage);
+    </script>
+</body>
+
+</html>
